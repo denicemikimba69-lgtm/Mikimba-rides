@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Mikimba Rides · Dereva</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#080808;color:#F5F2EC;font-family:'Outfit',sans-serif;max-width:480px;margin:0 auto;min-height:100vh}
+:root{--gold:#C9A84C;--gold2:#a07830;--c1:#111;--bd:#222;--mt:#777;--green:#27AE60;--blue:#2980B9;--red:#E74C3C;--orange:#F39C12}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes dot{0%,100%{transform:translateY(0);opacity:.3}50%{transform:translateY(-5px);opacity:1}}
+.shimmer{background:linear-gradient(90deg,var(--gold),#fff,var(--gold));background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s linear infinite}
+.sc{display:none}.sc.on{display:block}
+.inp{width:100%;background:#181818;border:1px solid #2a2a2a;border-radius:12px;padding:13px 15px;color:#F5F2EC;font-size:14px;font-family:'Outfit',sans-serif;outline:none;-webkit-appearance:none;transition:border-color .2s}
+.inp:focus{border-color:var(--gold)}
+.inp::placeholder{color:#555}
+select.inp{cursor:pointer}select.inp option{background:#1a1a1a}
+textarea.inp{resize:none}
+.lbl{font-size:10px;color:#aaa;letter-spacing:1.5px;margin-bottom:6px;display:block;font-weight:600}
+.ig{margin-bottom:12px}
+.btn{border:none;border-radius:50px;padding:13px 18px;font-size:13px;font-weight:600;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Outfit',sans-serif;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000}
+.btn-out{background:transparent;border:1px solid var(--bd);color:#F5F2EC}
+.btn-red{background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.2);color:var(--red)}
+.btn-sm{padding:7px 13px;font-size:11px;border-radius:18px;width:auto}
+.tbar{display:flex;align-items:center;justify-content:space-between;padding:13px 18px 7px;position:sticky;top:0;background:rgba(8,8,8,.95);z-index:50;backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.04)}
+.ttitle{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:var(--gold)}
+.badge{border-radius:18px;padding:4px 11px;font-size:10px;font-weight:700;letter-spacing:.8px}
+.bg{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);color:var(--gold)}
+.rank-scout{background:rgba(100,160,255,.1);border:1px solid rgba(100,160,255,.25);color:#64a0ff}
+.rank-ranger{background:rgba(39,174,96,.1);border:1px solid rgba(39,174,96,.25);color:var(--green)}
+.rank-captain{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);color:var(--gold)}
+.rank-legend{background:rgba(255,120,50,.1);border:1px solid rgba(255,120,50,.25);color:#ff9966}
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(8,8,8,.96);border-top:1px solid var(--bd);display:flex;justify-content:space-around;padding:9px 0 13px;z-index:100;backdrop-filter:blur(16px)}
+.ni{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:3px 10px}
+.ni .ic{font-size:19px}
+.ni .lb{font-size:9px;font-weight:600;letter-spacing:.8px;color:var(--mt)}
+.ni.on .lb{color:var(--gold)}
+.pg{display:none;padding:14px 18px 88px;animation:fadeUp .3s ease}
+.pg.on{display:block}
+.card{background:var(--c1);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:10px}
+.ctitle{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--gold);margin-bottom:12px}
+.sg2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.sg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:10px}
+.sc2{background:var(--c1);border:1px solid var(--bd);border-radius:13px;padding:13px;text-align:center}
+.sc2.g{border-color:rgba(201,168,76,.2);background:rgba(201,168,76,.03)}
+.sn{font-size:19px;font-weight:700;display:block;margin-bottom:2px}
+.sl{font-size:9px;font-weight:700;letter-spacing:1.2px;display:block;margin-bottom:2px;color:var(--mt)}
+.tog{display:flex;align-items:center;gap:12px;background:var(--c1);border:1px solid var(--bd);border-radius:16px;padding:13px 16px;margin-bottom:12px;cursor:pointer}
+.tsw{position:relative;width:48px;height:26px;background:#1a1a1a;border-radius:13px;margin-left:auto;flex-shrink:0;transition:all .25s}
+.tsw.on{background:rgba(39,174,96,.2);border:1px solid var(--green)}
+.tkn{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#444;transition:all .25s}
+.tsw.on .tkn{left:25px;background:var(--green)}
+.tdt{width:9px;height:9px;border-radius:50%;background:#2a2a2a;flex-shrink:0;transition:all .25s}
+.tdt.on{background:var(--green);box-shadow:0 0 7px rgba(39,174,96,.6)}
+.tc{background:var(--c1);border:1px solid var(--bd);border-radius:13px;padding:13px;margin-bottom:8px}
+.tr{display:flex;flex-direction:column;gap:4px;margin:7px 0}
+.tp{display:flex;align-items:center;gap:8px;font-size:12px}
+.td{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.tln{width:1px;height:10px;background:var(--bd);margin-left:3px}
+.lyc{border-radius:18px;padding:18px;margin-bottom:12px}
+.lyc.scout{background:linear-gradient(135deg,#0a0d1a,#060a14);border:1px solid rgba(100,160,255,.2)}
+.lyc.ranger{background:linear-gradient(135deg,#0a1a0d,#060f08);border:1px solid rgba(39,174,96,.25)}
+.lyc.captain{background:linear-gradient(135deg,#1a1200,#0d0900);border:1px solid rgba(201,168,76,.25)}
+.lyc.legend{background:linear-gradient(135deg,#1a0800,#100500);border:1px solid rgba(255,120,50,.25)}
+.lbar{height:5px;background:rgba(255,255,255,.06);border-radius:3px;margin-top:10px;overflow:hidden}
+.lfill{height:100%;border-radius:3px;transition:width .8s}
+.notice{border-radius:12px;padding:10px 13px;margin-bottom:10px;display:flex;align-items:flex-start;gap:10px;font-size:12px;line-height:1.6}
+.ng{background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.18);color:#ccc}
+.ngr{background:rgba(39,174,96,.06);border:1px solid rgba(39,174,96,.18);color:#ccc}
+.nr{background:rgba(231,76,60,.06);border:1px solid rgba(231,76,60,.18);color:#ccc}
+.nb{background:rgba(41,128,185,.06);border:1px solid rgba(41,128,185,.18);color:#ccc}
+.blk{background:rgba(231,76,60,.07);border:1px solid rgba(231,76,60,.2);border-radius:14px;padding:13px;margin-bottom:12px;display:none}
+.blk.show{display:block}
+.steps{display:flex;align-items:center;margin-bottom:18px}
+.stp{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
+.scir{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;border:2px solid var(--bd);color:var(--mt)}
+.scir.done{background:var(--green);border-color:var(--green);color:#fff}
+.scir.act{background:var(--gold);border-color:var(--gold);color:#000}
+.slbl{font-size:8px;color:var(--mt);font-weight:600;letter-spacing:.3px;text-align:center}
+.slbl.act{color:var(--gold)}
+.sline{height:1px;flex:1;background:var(--bd);margin-bottom:12px}
+.sline.done{background:var(--green)}
+/* photo upload via label+input */
+.aih{background:#0d0a18;border:1px solid rgba(124,58,237,.18);border-radius:16px;padding:13px;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.aiav{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#7c3aed,#2563eb);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.cms{min-height:100px;max-height:240px;overflow-y:auto;margin-bottom:10px;display:flex;flex-direction:column;gap:7px}
+.msg{max-width:88%;padding:9px 13px;border-radius:13px;font-size:12px;line-height:1.7}
+.msg.ai{background:#14101e;border:1px solid rgba(124,58,237,.15);color:#ddd;align-self:flex-start;border-radius:3px 13px 13px 13px}
+.msg.usr{background:#140e00;border:1px solid rgba(201,168,76,.15);align-self:flex-end;border-radius:13px 3px 13px 13px}
+.typing span{width:5px;height:5px;border-radius:50%;background:var(--mt);display:inline-block;margin:0 2px;animation:dot .9s ease-in-out infinite}
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+.ci{flex:1;background:#181818;border:1px solid #2a2a2a;border-radius:11px;padding:10px 13px;color:#F5F2EC;font-size:13px;font-family:'Outfit',sans-serif;outline:none;resize:none}
+.ci:focus{border-color:rgba(124,58,237,.4)}
+.ci::placeholder{color:#444}
+.csend{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#7c3aed,#2563eb);border:none;cursor:pointer;font-size:15px;flex-shrink:0}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.chip{padding:5px 11px;background:rgba(255,255,255,.04);border:1px solid #222;border-radius:18px;font-size:10px;color:#888;cursor:pointer;font-family:'Outfit',sans-serif}
+.chip:active{background:rgba(201,168,76,.08);border-color:rgba(201,168,76,.2);color:var(--gold)}
+.crow{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.crow:last-child{border-bottom:none;padding-bottom:0}
+.divider{height:1px;background:var(--bd);margin:13px 0;opacity:.4}
+::-webkit-scrollbar{width:0}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="sc on" id="sc-login">
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px">
+    <div style="font-size:50px;animation:float 3s ease-in-out infinite;margin-bottom:14px">🏍️</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;margin-bottom:3px" class="shimmer">Driver Portal</div>
+    <div style="font-size:10px;color:#444;letter-spacing:2px;margin-bottom:28px">MIKIMBA RIDES · DODOMA</div>
+    <div style="width:100%;max-width:320px">
+      <div class="ig"><label class="lbl">NAMBARI YA DEREVA</label><input class="inp" id="li-id" placeholder="mf. MR-001" autocomplete="off"></div>
+      <div class="ig"><label class="lbl">PIN YA SIRI</label><input class="inp" id="li-pin" type="password" placeholder="••••"></div>
+      <div id="li-err" class="notice nr" style="display:none"><span>⚠️</span><span id="li-etxt">—</span></div>
+      <button class="btn btn-gold" onclick="doLogin()">🔐 INGIA</button>
+      <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--mt)">
+        Huna akaunti? <span style="color:var(--gold);cursor:pointer;font-weight:600" onclick="showReg()">Jisajili →</span>
+      </div>
+      <div style="margin-top:20px;border-top:1px solid #1a1a1a;padding-top:16px">
+        <div style="text-align:center;font-size:10px;color:#444;letter-spacing:1px;margin-bottom:10px">AU</div>
+        <button class="btn btn-out" onclick="demoLogin()" style="border-color:rgba(124,58,237,.3);color:#a78bfa">
+          👁️ ANGALIA DEMO (bila kusajili)
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTRATION -->
+<div class="sc" id="sc-reg">
+  <div style="padding:16px 18px 90px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+      <button onclick="showSc('login')" style="background:none;border:none;color:var(--gold);font-size:20px;cursor:pointer;padding:0">←</button>
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--gold)">Jiunge Nasi</div>
+        <div style="font-size:10px;color:#555;letter-spacing:1px">USAJILI WA DEREVA · HATUA 5</div>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="stp"><div class="scir act" id="sc1">1</div><div class="slbl act" id="sl1">TAARIFA</div></div>
+      <div class="sline" id="sl12"></div>
+      <div class="stp"><div class="scir" id="sc2">2</div><div class="slbl" id="sl2">GARI</div></div>
+      <div class="sline" id="sl23"></div>
+      <div class="stp"><div class="scir" id="sc3">3</div><div class="slbl" id="sl3">PICHA</div></div>
+      <div class="sline" id="sl34"></div>
+      <div class="stp"><div class="scir" id="sc4">4</div><div class="slbl" id="sl4">ENEO</div></div>
+      <div class="sline" id="sl45"></div>
+      <div class="stp"><div class="scir" id="sc5">5</div><div class="slbl" id="sl5">PIN</div></div>
+    </div>
+
+    <!-- S1: Personal -->
+    <div id="rs1">
+      <div class="card">
+        <div class="ctitle">👤 MAJINA MATATU KAMILI</div>
+        <div class="notice nb" style="margin-bottom:12px"><span>ℹ️</span><span>Weka majina kama yanavyoonekana kwenye kitambulisho chako.</span></div>
+        <div class="ig"><label class="lbl">JINA LA KWANZA *</label><input class="inp" id="r-fn" placeholder="Jina la kwanza..."></div>
+        <div class="ig"><label class="lbl">JINA LA KATI *</label><input class="inp" id="r-mn" placeholder="Jina la kati..."></div>
+        <div class="ig"><label class="lbl">JINA LA FAMILIA *</label><input class="inp" id="r-ln" placeholder="Jina la familia..."></div>
+        <div class="ig"><label class="lbl">NAMBARI YA SIMU *</label><input class="inp" id="r-phone" type="tel" placeholder="+255 7XX XXX XXX"></div>
+        <div class="ig"><label class="lbl">BARUA PEPE</label><input class="inp" id="r-email" type="email" placeholder="email@mfano.com (optional)"></div>
+        <div class="ig"><label class="lbl">JINSI *</label>
+          <select class="inp" id="r-gender"><option value="">Chagua...</option><option value="M">Mwanaume</option><option value="F">Mwanamke</option></select>
+        </div>
+      </div>
+      <button class="btn btn-gold" onclick="rNext(1)">Endelea →</button>
+    </div>
+
+    <!-- S2: Vehicle -->
+    <div id="rs2" style="display:none">
+      <div class="card">
+        <div class="ctitle">🚗 TAARIFA ZA CHOMBO</div>
+        <div class="ig"><label class="lbl">AINA YA CHOMBO *</label>
+          <select class="inp" id="r-veh" onchange="showCommInfo()">
+            <option value="">Chagua chombo...</option>
+            <option value="Pikipiki">🏍️ Pikipiki (Bodaboda)</option>
+            <option value="Bajaj">🛺 Bajaj (Tuktuk)</option>
+            <option value="Taxi">🚕 Taxi (Gari)</option>
+            <option value="Guta">🚛 Guta (Pickup)</option>
+            <option value="Kirikuu">🚚 Kirikuu (Lorry)</option>
+          </select>
+        </div>
+        <div id="comm-info" class="notice ng" style="display:none;margin-bottom:12px">
+          <span>💼</span><span id="comm-info-txt"></span>
+        </div>
+        <div class="ig"><label class="lbl">NAMBA YA USAJILI (PLATE) *</label><input class="inp" id="r-plate" placeholder="mf. T 123 AAA" style="text-transform:uppercase"></div>
+        <div class="ig"><label class="lbl">RANGI YA CHOMBO *</label><input class="inp" id="r-color" placeholder="mf. Nyekundu, Nyeupe..."></div>
+        <div class="ig"><label class="lbl">MWAKA WA KTENGENEZWA</label><input class="inp" id="r-year" type="number" placeholder="mf. 2019" min="2000" max="2025"></div>
+      </div>
+      <div style="display:flex;gap:8px"><button class="btn btn-out" style="max-width:90px" onclick="rBack(2)">← Rudi</button><button class="btn btn-gold" onclick="rNext(2)">Endelea →</button></div>
+    </div>
+
+    <!-- S3: Photos -->
+    <div id="rs3" style="display:none">
+      <div class="card">
+        <div class="ctitle">📁 PAKIA PICHA TATU</div>
+        <div class="notice nb" style="margin-bottom:14px"><span>📂</span><span>Chagua picha kutoka kwenye gallery au files za simu yako. Picha zitahakikiwa na Admin.</span></div>
+
+        <!-- Photo 1 -->
+        <div class="ig">
+          <label class="lbl">1. KITAMBULISHO CHA TAIFA *</label>
+          <div style="font-size:10px;color:#555;margin-bottom:8px">National ID / Voter ID / Leseni / Passport</div>
+          <div id="pv1" style="display:none;margin-bottom:8px;border-radius:10px;overflow:hidden;border:1px solid rgba(39,174,96,.3)">
+            <img id="pi1" style="width:100%;max-height:130px;object-fit:cover;display:block">
+          </div>
+          <label style="display:flex;align-items:center;gap:12px;background:#181818;border:1px solid #2a2a2a;border-radius:12px;padding:13px;cursor:pointer;transition:border-color .2s" id="lb1">
+            <input type="file" id="ph1" accept="image/*" style="display:none" onchange="pickPhoto(this,1)">
+            <span style="font-size:22px">🪪</span>
+            <div>
+              <div style="font-size:13px;font-weight:600" id="pn1">Chagua picha ya kitambulisho</div>
+              <div style="font-size:10px;color:#555;margin-top:2px">JPG / PNG · Gonga hapa</div>
+            </div>
+            <span style="margin-left:auto;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);color:var(--gold);padding:5px 12px;border-radius:18px;font-size:11px;font-weight:600;white-space:nowrap">📂 Chagua</span>
+          </label>
+        </div>
+
+        <!-- Photo 2 -->
+        <div class="ig">
+          <label class="lbl">2. PICHA YA CHOMBO *</label>
+          <div style="font-size:10px;color:#555;margin-bottom:8px">Picha inayoonyesha gari/pikipiki yako wazi</div>
+          <div id="pv2" style="display:none;margin-bottom:8px;border-radius:10px;overflow:hidden;border:1px solid rgba(39,174,96,.3)">
+            <img id="pi2" style="width:100%;max-height:130px;object-fit:cover;display:block">
+          </div>
+          <label style="display:flex;align-items:center;gap:12px;background:#181818;border:1px solid #2a2a2a;border-radius:12px;padding:13px;cursor:pointer;transition:border-color .2s" id="lb2">
+            <input type="file" id="ph2" accept="image/*" style="display:none" onchange="pickPhoto(this,2)">
+            <span style="font-size:22px">🚗</span>
+            <div>
+              <div style="font-size:13px;font-weight:600" id="pn2">Chagua picha ya chombo</div>
+              <div style="font-size:10px;color:#555;margin-top:2px">JPG / PNG · Gonga hapa</div>
+            </div>
+            <span style="margin-left:auto;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);color:var(--gold);padding:5px 12px;border-radius:18px;font-size:11px;font-weight:600;white-space:nowrap">📂 Chagua</span>
+          </label>
+        </div>
+
+        <!-- Photo 3 -->
+        <div class="ig">
+          <label class="lbl">3. SELFIE NA KITAMBULISHO *</label>
+          <div style="font-size:10px;color:#555;margin-bottom:8px">Picha yako ukiwa unashikilia kitambulisho</div>
+          <div id="pv3" style="display:none;margin-bottom:8px;border-radius:10px;overflow:hidden;border:1px solid rgba(39,174,96,.3)">
+            <img id="pi3" style="width:100%;max-height:130px;object-fit:cover;display:block">
+          </div>
+          <label style="display:flex;align-items:center;gap:12px;background:#181818;border:1px solid #2a2a2a;border-radius:12px;padding:13px;cursor:pointer;transition:border-color .2s" id="lb3">
+            <input type="file" id="ph3" accept="image/*" style="display:none" onchange="pickPhoto(this,3)">
+            <span style="font-size:22px">🤳</span>
+            <div>
+              <div style="font-size:13px;font-weight:600" id="pn3">Chagua selfie na kitambulisho</div>
+              <div style="font-size:10px;color:#555;margin-top:2px">JPG / PNG · Gonga hapa</div>
+            </div>
+            <span style="margin-left:auto;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);color:var(--gold);padding:5px 12px;border-radius:18px;font-size:11px;font-weight:600;white-space:nowrap">📂 Chagua</span>
+          </label>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px"><button class="btn btn-out" style="max-width:90px" onclick="rBack(3)">← Rudi</button><button class="btn btn-gold" onclick="rNext(3)">Endelea →</button></div>
+    </div>
+
+    <!-- S4: Location -->
+    <div id="rs4" style="display:none">
+      <div class="card">
+        <div class="ctitle">📍 ENEO NA MAHALI PA KUPAKI</div>
+        <div class="ig"><label class="lbl">UNAPOISHI (MTAA) *</label><input class="inp" id="r-area" placeholder="mf. Makole, Chang'ombe..."></div>
+        <div class="ig">
+          <label class="lbl">PARKING AREA *</label>
+          <div style="font-size:10px;color:#666;margin-bottom:7px">Mahali unakopakia gari lako ukiwa tayari kupokea safari</div>
+          <input class="inp" id="r-parking" placeholder="mf. Stand ya Makole, Kariakoo...">
+        </div>
+        <div class="ig"><label class="lbl">ENEO KUU LA KAZI *</label>
+          <select class="inp" id="r-zone">
+            <option value="">Chagua eneo...</option>
+            <option value="Dodoma Yote">Dodoma Yote</option>
+            <option value="Dodoma Mjini">Dodoma Mjini</option>
+            <option value="Makole">Makole</option>
+            <option value="Kikuyu">Kikuyu</option>
+            <option value="Chang'ombe">Chang'ombe</option>
+            <option value="Nzuguni">Nzuguni</option>
+            <option value="Ihumwa">Ihumwa</option>
+          </select>
+        </div>
+        <div class="ig"><label class="lbl">MASAA YA KAZI *</label>
+          <select class="inp" id="r-hours">
+            <option value="">Chagua masaa...</option>
+            <option value="Asubuhi (6am-2pm)">Asubuhi (6am-2pm)</option>
+            <option value="Mchana (10am-6pm)">Mchana (10am-6pm)</option>
+            <option value="Jioni (2pm-10pm)">Jioni (2pm-10pm)</option>
+            <option value="Usiku (6pm-2am)">Usiku (6pm-2am)</option>
+            <option value="Saa zote (24/7)">Saa zote (24/7)</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px"><button class="btn btn-out" style="max-width:90px" onclick="rBack(4)">← Rudi</button><button class="btn btn-gold" onclick="rNext(4)">Endelea →</button></div>
+    </div>
+
+    <!-- S5: PIN -->
+    <div id="rs5" style="display:none">
+      <div class="card">
+        <div class="ctitle">🔐 WEKA PIN YA SIRI</div>
+        <div class="notice ng" style="margin-bottom:12px"><span>🔑</span><span>PIN hii utatumia kuingia. Usimwambie mtu yeyote.</span></div>
+        <div class="ig"><label class="lbl">PIN YAKO (4+ nambari) *</label><input class="inp" id="r-pin" type="password" placeholder="Weka PIN..."></div>
+        <div class="ig"><label class="lbl">THIBITISHA PIN *</label><input class="inp" id="r-pin2" type="password" placeholder="Rudia PIN..."></div>
+        <div class="ig"><label class="lbl">UZOEFU / MAELEZO</label><textarea class="inp" id="r-notes" rows="2" placeholder="Uzoefu wako wa udereva, lugha, nk..."></textarea></div>
+      </div>
+      <div id="r-err" class="notice nr" style="display:none"><span>⚠️</span><span id="r-etxt">—</span></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-out" style="max-width:90px" onclick="rBack(5)">← Rudi</button>
+        <button class="btn btn-gold" onclick="submitReg()"><span id="r-btxt">📤 Tuma Ombi</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PENDING -->
+<div class="sc" id="sc-pending">
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:28px;text-align:center">
+    <div style="font-size:54px;margin-bottom:14px">⏳</div>
+    <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--gold);margin-bottom:7px">Ombi Limepokelewa!</div>
+    <div style="font-size:13px;color:#aaa;line-height:1.8;max-width:280px;margin-bottom:18px">Admin atakagua taarifa zako na kukupigia simu/WhatsApp ndani ya <strong style="color:var(--gold)">masaa 24</strong>.</div>
+    <div class="notice ng" style="max-width:280px;margin-bottom:14px"><span>🪪</span><span>Nambari ya ombi: <strong id="pend-id" style="color:var(--gold)">—</strong></span></div>
+    <div class="notice ngr" style="max-width:280px;margin-bottom:18px"><span>📱</span><span>Utapokea ujumbe wa <strong>WhatsApp</strong> ukishasajiliwa.</span></div>
+    <button class="btn btn-out" style="max-width:240px;margin-bottom:10px" onclick="checkStatus()">🔄 Kagua Hali</button>
+    <a href="https://wa.me/255659863960" style="font-size:12px;color:var(--gold)">Swali? WhatsApp Admin →</a>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="sc" id="sc-app">
+  <div class="tbar">
+    <div class="ttitle">Mikimba Rides</div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="badge rank-scout" id="rank-badge">🔵 SCOUT</div>
+      <div onclick="goPage('profile')" style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer">👤</div>
+    </div>
+  </div>
+  <!-- Demo banner -->
+  <div id="demo-banner" style="display:none;background:rgba(124,58,237,.1);border-bottom:1px solid rgba(124,58,237,.2);padding:7px 18px;display:flex;align-items:center;gap:8px">
+    <span style="font-size:11px">👁️</span>
+    <span style="font-size:11px;color:#a78bfa;font-weight:600">DEMO MODE</span>
+    <span style="font-size:10px;color:#666">— Data ni ya mazoezi</span>
+    <button onclick="showSc('login');DRV=null" style="margin-left:auto;background:none;border:1px solid rgba(124,58,237,.3);color:#a78bfa;padding:3px 10px;border-radius:12px;font-size:10px;cursor:pointer;font-family:Outfit,sans-serif">✕ Toka</button>
+  </div>
+
+  <!-- HOME -->
+  <div class="pg on" id="pg-home">
+    <!-- Blocked banner -->
+    <div class="blk" id="blk-banner">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <span style="font-size:20px">🔒</span>
+        <div><div style="font-size:13px;font-weight:700;color:var(--red)">Akaunti Imezuiwa!</div>
+        <div style="font-size:11px;color:#aaa;margin-top:1px" id="blk-msg">Lipa commission yako.</div></div>
+      </div>
+      <a href="https://wa.me/255659863960" style="display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;padding:8px 16px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none">💬 Wasiliana na Admin →</a>
+    </div>
+
+    <div class="tog" onclick="toggleOnline()">
+      <div class="tdt" id="d-dot"></div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:600" id="tog-txt">Nje ya mtandao</div><div style="font-size:10px;color:var(--mt)" id="tog-sub">Gonga uwasha</div></div>
+      <div class="tsw" id="tog-sw"><div class="tkn"></div></div>
+    </div>
+
+    <div class="sg2">
+      <div class="sc2 g"><span class="sl">LEO MAPATO</span><span class="sn shimmer" id="st-today">TZS 0</span></div>
+      <div class="sc2"><span class="sl">WIKI HII</span><span class="sn" style="color:#aaa;font-size:16px" id="st-week">TZS 0</span></div>
+    </div>
+    <div class="sg3">
+      <div class="sc2"><span class="sl">SAFARI</span><span class="sn" style="font-size:17px" id="st-trips">0</span></div>
+      <div class="sc2"><span class="sl">DARAJA</span><span class="sn" style="font-size:13px" id="st-rank">Scout</span></div>
+      <div class="sc2"><span class="sl">ALAMA</span><span class="sn" style="font-size:17px;color:var(--gold)" id="st-pts">0</span></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">💼 COMMISSION YA MWEZI (10%)</div>
+      <div class="crow"><span style="font-size:12px">Mapato Jumla</span><span style="font-weight:700;font-size:12px" id="cm-gross">TZS 0</span></div>
+      <div class="crow"><span style="font-size:12px;color:var(--red)">Ada Mikimba (10%)</span><span style="font-weight:700;font-size:12px;color:var(--red)" id="cm-comm">TZS 0</span></div>
+      <div class="crow"><span style="font-size:12px;color:var(--orange)">Kizingiti cha Malipo</span><span style="font-weight:700;font-size:12px;color:var(--orange)" id="cm-thresh">—</span></div>
+      <div class="crow" style="border:none"><span style="font-size:12px;font-weight:700;color:var(--green)">💰 YAKO (90%)</span><span style="font-weight:700;font-size:15px;color:var(--green)" id="cm-net">TZS 0</span></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">⚡ VITENDO VYA HARAKA</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+        <button class="btn btn-out" style="border-radius:11px;padding:11px;font-size:11px" onclick="goPage('bookings')">📋 Bookings</button>
+        <button class="btn btn-out" style="border-radius:11px;padding:11px;font-size:11px" onclick="goPage('earnings')">💰 Mapato</button>
+        <button class="btn btn-out" style="border-radius:11px;padding:11px;font-size:11px" onclick="goPage('rank')">🏆 Daraja</button>
+        <button class="btn btn-out" style="border-radius:11px;padding:11px;font-size:11px" onclick="goPage('ai')">🤖 Msaidizi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKINGS -->
+  <div class="pg" id="pg-bookings">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--gold);margin-bottom:3px">Bookings Zangu</div>
+    <div style="font-size:11px;color:#555;margin-bottom:12px">Safari na deliveries zako</div>
+    <div class="chips" id="bk-chips">
+      <div class="chip on" onclick="fBk('all',this)">Zote</div>
+      <div class="chip" onclick="fBk('ride',this)">🚗 Ride</div>
+      <div class="chip" onclick="fBk('delivery',this)">📦 Delivery</div>
+      <div class="chip" onclick="fBk('errand',this)">🛒 Errand</div>
+    </div>
+    <div id="bk-list"></div>
+    <div class="divider"></div>
+    <div style="font-size:15px;font-weight:700;color:var(--gold);margin-bottom:3px">➕ Ongeza Safari</div>
+    <div style="font-size:11px;color:#555;margin-bottom:12px">Rekodi safari uliyoifanya</div>
+    <div class="ig"><label class="lbl">AINA</label>
+      <select class="inp" id="nb-type"><option value="ride">🚗 Ride</option><option value="delivery">📦 Delivery</option><option value="errand">🛒 Errand</option></select>
+    </div>
+    <div class="ig"><label class="lbl">KUTOKA *</label><input class="inp" id="nb-from" placeholder="Mahali pa kuanza..."></div>
+    <div class="ig"><label class="lbl">KWENDA *</label><input class="inp" id="nb-to" placeholder="Mahali pa kwenda..."></div>
+    <div class="ig"><label class="lbl">BEI (TZS) *</label><input class="inp" id="nb-fare" type="number" placeholder="5000"></div>
+    <button class="btn btn-gold" onclick="addBk()">💾 Hifadhi Safari</button>
+  </div>
+
+  <!-- EARNINGS -->
+  <div class="pg" id="pg-earnings">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--gold);margin-bottom:3px">Mapato & Commission</div>
+    <div style="font-size:11px;color:#555;margin-bottom:12px">Muhtasari kamili wa mapato yako</div>
+    <div class="sg2">
+      <div class="sc2 g"><span class="sl">LEO</span><span class="sn shimmer" id="e-today">TZS 0</span></div>
+      <div class="sc2"><span class="sl">WIKI</span><span class="sn" style="color:#aaa;font-size:16px" id="e-week">TZS 0</span></div>
+    </div>
+    <div class="sg3">
+      <div class="sc2"><span class="sl">MWEZI</span><span class="sn" style="font-size:13px;color:#aaa" id="e-month">TZS 0</span></div>
+      <div class="sc2"><span class="sl">JUMLA</span><span class="sn" style="font-size:13px" id="e-total">TZS 0</span></div>
+      <div class="sc2"><span class="sl" style="color:var(--green)">WASTANI</span><span class="sn" style="font-size:13px;color:var(--green)" id="e-avg">TZS 0</span></div>
+    </div>
+    <div class="card" style="border-color:rgba(243,156,18,.2)">
+      <div class="ctitle" style="color:var(--orange)">💼 COMMISSION YA MWEZI</div>
+      <div class="crow"><span style="font-size:12px">Mapato Jumla</span><span style="font-weight:700;font-size:12px" id="ec-gross">TZS 0</span></div>
+      <div class="crow"><span style="font-size:12px;color:var(--red)">Ada Mikimba (10%)</span><span style="font-weight:700;color:var(--red)" id="ec-comm">TZS 0</span></div>
+      <div class="crow"><span style="font-size:12px;color:var(--orange)">Kizingiti cha Malipo</span><span style="font-weight:700;color:var(--orange)" id="ec-thresh">—</span></div>
+      <div class="crow" style="border:none"><span style="font-size:13px;font-weight:700;color:var(--green)">💰 UNACHOPATA</span><span style="font-weight:700;font-size:16px;color:var(--green)" id="ec-net">TZS 0</span></div>
+    </div>
+    <div class="card"><div class="ctitle">📊 MAPATO KWA AINA</div><div id="e-bytype"></div></div>
+  </div>
+
+  <!-- RANK -->
+  <div class="pg" id="pg-rank">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--gold);margin-bottom:3px">Daraja Lako</div>
+    <div style="font-size:11px;color:#555;margin-bottom:12px">Fanya vizuri — panda daraja — pata kipaumbele!</div>
+    <div class="lyc scout" id="rank-card">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px" id="rk-lbl">🔵 DARAJA LAKO</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;margin:4px 0" id="rk-name">Scout</div>
+      <div style="font-size:12px;color:#aaa">Alama: <span style="font-weight:700" id="rk-pts">0</span> / <span id="rk-npts">100</span></div>
+      <div class="lbar"><div class="lfill" id="rk-fill" style="width:0%"></div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:7px;font-size:10px;color:#555">
+        <span>Daraja la sasa</span><span id="rk-next">→ Ranger (100 alama)</span>
+      </div>
+    </div>
+    <div id="priority-notice" class="notice ng" style="display:none"><span>⭐</span><div id="priority-msg"></div></div>
+    <div class="card">
+      <div class="ctitle">🏆 MADARAJA YOTE</div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #1a1a1a">
+        <div style="width:36px;height:36px;border-radius:9px;background:rgba(100,160,255,.1);display:flex;align-items:center;justify-content:center;font-size:18px">🔵</div>
+        <div><div style="font-size:12px;font-weight:700;color:#64a0ff">Scout</div><div style="font-size:10px;color:#555">Alama 0–99 · Daraja la mwanzo</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #1a1a1a">
+        <div style="width:36px;height:36px;border-radius:9px;background:rgba(39,174,96,.1);display:flex;align-items:center;justify-content:center;font-size:18px">🟢</div>
+        <div><div style="font-size:12px;font-weight:700;color:var(--green)">Ranger</div><div style="font-size:10px;color:#555">Alama 100–299 · Kipaumbele cha kawaida</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #1a1a1a">
+        <div style="width:36px;height:36px;border-radius:9px;background:rgba(201,168,76,.1);display:flex;align-items:center;justify-content:center;font-size:18px">🌟</div>
+        <div><div style="font-size:12px;font-weight:700;color:var(--gold)">Captain</div><div style="font-size:10px;color:#555">Alama 300–599 · Kipaumbele cha juu + Comm. -1%</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0">
+        <div style="width:36px;height:36px;border-radius:9px;background:rgba(255,120,50,.1);display:flex;align-items:center;justify-content:center;font-size:18px">👑</div>
+        <div><div style="font-size:12px;font-weight:700;color:#ff9966">Legend</div><div style="font-size:10px;color:#555">Alama 600+ · Kipaumbele KIKUBWA + Comm. -2%</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ctitle">⭐ ALAMA KWA KILA SAFARI</div>
+      <div class="crow"><span style="font-size:12px">🚗 Ride</span><span style="color:var(--green);font-weight:700">+5 pts</span></div>
+      <div class="crow"><span style="font-size:12px">📦 Delivery</span><span style="color:var(--blue);font-weight:700">+4 pts</span></div>
+      <div class="crow" style="border:none"><span style="font-size:12px">🛒 Errand</span><span style="color:var(--gold);font-weight:700">+3 pts</span></div>
+    </div>
+  </div>
+
+  <!-- AI -->
+  <div class="pg" id="pg-ai">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--gold);margin-bottom:3px">Msaidizi wa AI</div>
+    <div style="font-size:11px;color:#555;margin-bottom:12px">Uliza chochote kwa Kiswahili</div>
+    <div class="aih">
+      <div class="aiav">🤖</div>
+      <div><div style="font-size:13px;font-weight:700">Msaidizi wa Mikimba</div><div style="font-size:10px;color:#555;margin-top:2px">Powered by Claude AI</div></div>
+      <div style="margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--green)"></div>
+    </div>
+    <div class="chips">
+      <div class="chip" onclick="chip('Bei ya safari leo?')">📍 Bei</div>
+      <div class="chip" onclick="chip('Commission yangu ni ngapi mwezi huu?')">💼 Commission</div>
+      <div class="chip" onclick="chip('Daraja langu na ninavyohitaji kupanda?')">🏆 Daraja</div>
+      <div class="chip" onclick="chip('Jinsi ya kuongeza mapato yangu?')">💰 Ushauri</div>
+    </div>
+    <div class="cms" id="chat-msgs">
+      <div class="msg ai">Karibu! Mimi ni msaidizi wako wa Mikimba Rides. Niulize chochote! 🚗</div>
+    </div>
+    <div style="display:flex;gap:7px">
+      <textarea class="ci" id="chat-inp" placeholder="Andika swali..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"></textarea>
+      <button class="csend" onclick="sendChat()">➤</button>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="pg" id="pg-profile">
+    <div style="background:linear-gradient(135deg,#111,#0a0800);border:1px solid var(--bd);border-radius:18px;padding:18px;text-align:center;margin-bottom:12px">
+      <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 10px;border:2px solid rgba(201,168,76,.3)">🧑</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700" id="p-name">—</div>
+      <div style="font-size:10px;color:var(--mt);letter-spacing:1px;margin-top:3px" id="p-id">ID: —</div>
+      <div style="font-size:11px;color:#555;margin-top:2px" id="p-parking-disp">📍 Paki: —</div>
+      <div style="margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px">
+        <div class="badge" id="p-rank-badge">🔵 SCOUT</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ctitle">✏️ TAARIFA ZANGU</div>
+      <div class="ig"><label class="lbl">JINA</label><input class="inp" id="p-name-i" placeholder="Jina lako..."></div>
+      <div class="ig"><label class="lbl">SIMU</label><input class="inp" id="p-phone" type="tel" placeholder="+255..."></div>
+      <div class="ig"><label class="lbl">PARKING AREA</label><input class="inp" id="p-parking" placeholder="Mahali unapopaki..."></div>
+      <div class="ig"><label class="lbl">CHOMBO</label>
+        <select class="inp" id="p-veh">
+          <option value="Pikipiki">🏍️ Pikipiki</option>
+          <option value="Bajaj">🛺 Bajaj</option>
+          <option value="Taxi">🚕 Taxi</option>
+          <option value="Guta">🚛 Guta</option>
+          <option value="Kirikuu">🚚 Kirikuu</option>
+        </select>
+      </div>
+      <button class="btn btn-gold" onclick="saveProfile()">💾 Hifadhi</button>
+    </div>
+    <div class="card">
+      <div class="ctitle">🔐 BADILISHA PIN</div>
+      <div class="ig"><label class="lbl">PIN MPYA</label><input class="inp" id="p-pin" type="password" placeholder="PIN mpya (4+)..."></div>
+      <button class="btn btn-out" onclick="changePin()">🔑 Badilisha PIN</button>
+    </div>
+    <div class="card">
+      <div class="ctitle" style="color:var(--blue)">📞 MSAADA</div>
+      <a href="https://wa.me/255659863960" style="display:flex;align-items:center;gap:10px;padding:8px 0;text-decoration:none;border-bottom:1px solid #1a1a1a">
+        <div style="width:34px;height:34px;border-radius:9px;background:rgba(37,211,102,.1);display:flex;align-items:center;justify-content:center">💬</div>
+        <div><div style="font-size:12px;font-weight:600;color:#F5F2EC">WhatsApp Admin</div><div style="font-size:10px;color:var(--mt)">+255 659 863 960</div></div>
+      </a>
+      <a href="tel:+255659863960" style="display:flex;align-items:center;gap:10px;padding:8px 0;text-decoration:none">
+        <div style="width:34px;height:34px;border-radius:9px;background:rgba(41,128,185,.1);display:flex;align-items:center;justify-content:center">📞</div>
+        <div><div style="font-size:12px;font-weight:600;color:#F5F2EC">Piga Simu</div><div style="font-size:10px;color:var(--mt)">+255 659 863 960</div></div>
+      </a>
+    </div>
+    <div style="margin-top:4px"><button class="btn btn-out" onclick="logout()">🚪 Toka</button></div>
+    <div class="divider"></div>
+    <div class="card" style="border-color:rgba(231,76,60,.15)">
+      <div class="ctitle" style="color:var(--red)">⚠️ FUTA AKAUNTI</div>
+      <div style="font-size:12px;color:#666;margin-bottom:10px;line-height:1.7">Ukifuta, taarifa zako zote zitafutwa. Sababu yako itapelekwa kwa Admin.</div>
+      <div class="ig"><label class="lbl">SABABU *</label>
+        <select class="inp" id="del-reason" style="border-color:rgba(231,76,60,.15)">
+          <option value="">Chagua sababu...</option>
+          <option value="Sitetemii tena">Sitetemii tena</option>
+          <option value="Nimepata kazi nyingine">Nimepata kazi nyingine</option>
+          <option value="Chombo kimeharibika">Chombo changu kimeharibika</option>
+          <option value="Huduma haikufaa">Huduma haikufaa</option>
+          <option value="Nyingine">Nyingine</option>
+        </select>
+      </div>
+      <div class="ig"><label class="lbl">MAELEZO</label><textarea class="inp" id="del-notes" rows="2" placeholder="Eleza zaidi..." style="border-color:rgba(231,76,60,.1)"></textarea></div>
+      <button class="btn btn-red" onclick="deleteAccount()">🗑️ Futa Akaunti Yangu</button>
+    </div>
+    <div style="height:16px"></div>
+  </div>
+
+  <div class="bnav">
+    <div class="ni on" id="n-home" onclick="goPage('home')"><div class="ic">🏠</div><div class="lb">NYUMBANI</div></div>
+    <div class="ni" id="n-bookings" onclick="goPage('bookings')"><div class="ic">📋</div><div class="lb">BOOKINGS</div></div>
+    <div class="ni" id="n-earnings" onclick="goPage('earnings')"><div class="ic">💰</div><div class="lb">MAPATO</div></div>
+    <div class="ni" id="n-rank" onclick="goPage('rank')"><div class="ic">🏆</div><div class="lb">DARAJA</div></div>
+    <div class="ni" id="n-ai" onclick="goPage('ai')"><div class="ic">🤖</div><div class="lb">AI</div></div>
+  </div>
+</div>
+
+<script>
+// ═══ CONSTANTS ═══
+const COMM_RATE = 10;
+const THRESH = {Pikipiki:5000,Bajaj:10000,Taxi:15000,Guta:20000,Kirikuu:25000};
+const RANKS = [
+  {name:'Scout',  icon:'🔵',cls:'scout',  min:0,   max:99,  nn:'Ranger',  np:100, color:'#64a0ff',bar:'linear-gradient(90deg,#2a5aff,#64a0ff)'},
+  {name:'Ranger', icon:'🟢',cls:'ranger', min:100, max:299, nn:'Captain', np:300, color:'#27AE60',bar:'linear-gradient(90deg,#1e8449,#27AE60)'},
+  {name:'Captain',icon:'🌟',cls:'captain',min:300, max:599, nn:'Legend',  np:600, color:'#C9A84C',bar:'linear-gradient(90deg,#a07830,#C9A84C)'},
+  {name:'Legend', icon:'👑',cls:'legend', min:600, max:Infinity,nn:null,  np:null,color:'#ff9966',bar:'linear-gradient(90deg,#ff6020,#ff9966)'},
+];
+function getRank(p){return RANKS.find(r=>p>=r.min&&p<=r.max)||RANKS[0];}
+
+// ═══ STORAGE ═══
+// All data saved to localStorage — no Firebase, works offline
+const LS = {
+  get:(k)=>{ try{const v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}},
+  set:(k,v)=>{ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},
+  del:(k)=>{ try{localStorage.removeItem(k);}catch(e){}},
+};
+
+// ═══ STATE ═══
+let DRV = null;
+let bkFilter = 'all';
+let chatHist = [], chatBusy = false;
+let regD = {}, regStep = 1;
+
+// ═══ SCREENS ═══
+function showSc(n){document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));document.getElementById('sc-'+n).classList.add('on');}
+function showReg(){regD={};regStep=1;goStep(1);showSc('reg');}
+
+// ═══ LOGIN ═══
+function demoLogin(){
+  DRV = {
+    id: 'DEMO-001',
+    name: 'Am Mikimba (Demo)',
+    phone: '+255 659 863 960',
+    vehicle: 'Pikipiki',
+    plate: 'T 123 MR',
+    parking: 'Stand ya Makole',
+    zone: 'Dodoma Mjini',
+    pin: '0000',
+    status: 'approved',
+    points: 340,
+    rating: 4.8,
+    isOnline: false,
+    blocked: false,
+    isDemo: true,
+    trips: [
+      {id:'T1',type:'ride',from:'Makole',to:'Dodoma Mjini',fare:5000,date:new Date(Date.now()-1*3600000).toISOString(),pts:5},
+      {id:'T2',type:'delivery',from:'Kariakoo',to:'Kikuyu',fare:8000,date:new Date(Date.now()-3*3600000).toISOString(),pts:4},
+      {id:'T3',type:'ride',from:'Nzuguni',to:'Ihumwa',fare:6000,date:new Date(Date.now()-26*3600000).toISOString(),pts:5},
+      {id:'T4',type:'errand',from:'Chang'ombe',to:'Makole',fare:4500,date:new Date(Date.now()-50*3600000).toISOString(),pts:3},
+      {id:'T5',type:'ride',from:'Dodoma Mjini',to:'Chinangali',fare:7000,date:new Date(Date.now()-74*3600000).toISOString(),pts:5},
+      {id:'T6',type:'delivery',from:'Makole',to:'Nzuguni',fare:5500,date:new Date(Date.now()-98*3600000).toISOString(),pts:4},
+    ]
+  };
+  showSc('app');
+  renderAll();
+  // Show demo banner after short delay
+  setTimeout(()=>{
+    toast('👁️ Demo Mode — Data ni ya mazoezi tu');
+  }, 600);
+}
+
+function doLogin(){
+  document.getElementById('li-err').style.display='none';
+  const id = document.getElementById('li-id').value.trim().toUpperCase();
+  const pin = document.getElementById('li-pin').value;
+  if(!id||!pin){lerr('Jaza taarifa zote');return;}
+
+  // Load driver from localStorage
+  const d = LS.get('driver_'+id);
+  if(!d){lerr('Nambari '+id+' haipatikani. Jisajili kwanza.');return;}
+  if(d.status==='deleted'){lerr('Akaunti hii imefutwa.');return;}
+  if(d.status==='pending'){lerr('Akaunti bado haijakubaliwa na Admin.');return;}
+  if(d.pin!==pin){lerr('PIN si sahihi.');return;}
+
+  DRV = d;
+  showSc('app');
+  renderAll();
+}
+function lerr(m){document.getElementById('li-etxt').textContent=m;document.getElementById('li-err').style.display='flex';}
+
+// ═══ PHOTO PREVIEW ═══
+function pickPhoto(inp,n){
+  const f=inp.files[0];
+  if(!f)return;
+  if(f.size>5*1024*1024){alert('Picha kubwa sana! Max 5MB');inp.value='';return;}
+  const reader=new FileReader();
+  reader.onload=function(e){
+    // Show preview
+    document.getElementById('pi'+n).src=e.target.result;
+    document.getElementById('pv'+n).style.display='block';
+    // Update label
+    const lb=document.getElementById('lb'+n);
+    lb.style.borderColor='rgba(39,174,96,.4)';
+    lb.style.background='rgba(39,174,96,.04)';
+    document.getElementById('pn'+n).textContent='✅ '+f.name.substring(0,30);
+    document.getElementById('pn'+n).style.color='var(--green)';
+  };
+  reader.onerror=function(){alert('Imeshindwa kusoma picha. Jaribu nyingine.');};
+  reader.readAsDataURL(f);
+}
+
+function showCommInfo(){
+  const v=document.getElementById('r-veh').value;
+  const el=document.getElementById('comm-info');
+  if(!v){el.style.display='none';return;}
+  document.getElementById('comm-info-txt').textContent=
+    'Commission ya Mikimba: 10% ya mapato yako. Kizingiti cha malipo: TZS '+(THRESH[v]||0).toLocaleString()+'/mwezi.';
+  el.style.display='flex';
+}
+
+// ═══ REGISTRATION ═══
+function rNext(s){
+  if(s===1){
+    const fn=document.getElementById('r-fn').value.trim();
+    const mn=document.getElementById('r-mn').value.trim();
+    const ln=document.getElementById('r-ln').value.trim();
+    const ph=document.getElementById('r-phone').value.trim();
+    const gn=document.getElementById('r-gender').value;
+    if(!fn||!mn||!ln||!ph||!gn){alert('Jaza majina matatu, simu na jinsi (*)');return;}
+    regD.name=fn+' '+mn+' '+ln;
+    regD.phone=ph;regD.email=document.getElementById('r-email').value.trim();regD.gender=gn;
+  }
+  if(s===2){
+    const v=document.getElementById('r-veh').value;
+    const pl=document.getElementById('r-plate').value.trim().toUpperCase();
+    const c=document.getElementById('r-color').value.trim();
+    if(!v||!pl||!c){alert('Jaza aina ya chombo, namba na rangi (*)');return;}
+    regD.vehicle=v;regD.plate=pl;regD.color=c;regD.year=document.getElementById('r-year').value;
+  }
+  if(s===3){
+    if(!document.getElementById('ph1').files[0]){alert('Pakia picha ya kitambulisho chako (*)');return;}
+    if(!document.getElementById('ph2').files[0]){alert('Pakia picha ya chombo chako (*)');return;}
+    if(!document.getElementById('ph3').files[0]){alert('Pakia selfie yako na kitambulisho (*)');return;}
+    regD.photos={id:'ok',vehicle:'ok',selfie:'ok'};
+  }
+  if(s===4){
+    const area=document.getElementById('r-area').value.trim();
+    const park=document.getElementById('r-parking').value.trim();
+    const zone=document.getElementById('r-zone').value;
+    const hrs=document.getElementById('r-hours').value;
+    if(!area||!park||!zone||!hrs){alert('Jaza taarifa zote za eneo (*)');return;}
+    regD.area=area;regD.parking=park;regD.zone=zone;regD.hours=hrs;
+  }
+  goStep(s+1);
+}
+function rBack(s){goStep(s-1);}
+function goStep(s){
+  document.getElementById('rs'+regStep).style.display='none';
+  document.getElementById('rs'+s).style.display='block';
+  for(let i=1;i<=5;i++){
+    document.getElementById('sc'+i).className='scir'+(i<s?' done':i===s?' act':'');
+    document.getElementById('sl'+i).className='slbl'+(i===s?' act':'');
+  }
+  for(let i=1;i<=4;i++) document.getElementById('sl'+i+(i+1)).className='sline'+(i<s?' done':'');
+  regStep=s;window.scrollTo(0,0);
+}
+
+function submitReg(){
+  const p=document.getElementById('r-pin').value;
+  const p2=document.getElementById('r-pin2').value;
+  if(!p||p.length<4){rerr('PIN iwe nambari 4+');return;}
+  if(p!==p2){rerr('PIN hazifanani!');return;}
+  regD.pin=p;regD.notes=document.getElementById('r-notes').value.trim();
+
+  // Save application to localStorage
+  const apps = LS.get('applications')||[];
+  const appId = 'APP-'+String(apps.length+1).padStart(3,'0');
+  const app = {...regD, id:appId, status:'pending', createdAt:new Date().toISOString()};
+  apps.push(app);
+  LS.set('applications', apps);
+
+  document.getElementById('pend-id').textContent = appId;
+  showSc('pending');
+
+  // WhatsApp admin
+  const msg=`🔔 *MIKIMBA RIDES — Ombi Jipya!*\n\n📋 ID: ${appId}\n👤 ${regD.name}\n📱 ${regD.phone}\n🚗 ${regD.vehicle} (${regD.plate})\n📍 Eneo: ${regD.zone} | Paki: ${regD.parking}\n📷 Picha: Zimepigwa ✓\n\nAngalia Admin Panel!`;
+  setTimeout(()=>window.open('https://wa.me/255659863960?text='+encodeURIComponent(msg),'_blank'),400);
+}
+function rerr(m){document.getElementById('r-etxt').textContent=m;document.getElementById('r-err').style.display='flex';}
+
+function checkStatus(){
+  const id=document.getElementById('pend-id').textContent;
+  if(!id||id==='—'){alert('Jisajili kwanza');return;}
+  const apps=LS.get('applications')||[];
+  const app=apps.find(a=>a.id===id);
+  if(!app){alert('Ombi halipatikani.');return;}
+  if(app.status==='approved'){
+    alert('✅ Hongera!\nDereva ID: '+app.driverId+'\nPIN: '+app.pin+'\n\nIngia sasa!');
+    showSc('login');
+    document.getElementById('li-id').value=app.driverId||'';
+  } else if(app.status==='rejected'){
+    alert('❌ Ombi limekataliwa.\nSababu: '+(app.rejectReason||'—'));
+  } else {
+    alert('⏳ Bado linasubiri ukaguzi wa Admin.\nID yako: '+id+'\n\nTutakupigia hivi karibuni.');
+  }
+}
+
+// ═══ NAVIGATION ═══
+function goPage(p){
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(x=>x.classList.remove('on'));
+  document.getElementById('pg-'+p).classList.add('on');
+  const n=document.getElementById('n-'+p);if(n)n.classList.add('on');
+  window.scrollTo(0,0);
+  if(p==='home')renderHome();
+  if(p==='bookings')renderBks();
+  if(p==='earnings')renderEarnings();
+  if(p==='rank')renderRank();
+  if(p==='profile')renderProfile();
+}
+
+// ═══ TOGGLE ONLINE ═══
+function toggleOnline(){
+  if(!DRV)return;
+  if(DRV.blocked&&!DRV.isOnline){
+    alert('🔒 Akaunti yako imezuiwa!\n\nLipa commission kwanza.\n\nWhatsApp: +255 659 863 960');
+    return;
+  }
+  DRV.isOnline=!DRV.isOnline;
+  saveDriver();
+  updToggle();
+}
+function updToggle(){
+  const on=DRV?.isOnline&&!DRV?.blocked;
+  document.getElementById('tog-sw').classList.toggle('on',!!on);
+  document.getElementById('d-dot').classList.toggle('on',!!on);
+  document.getElementById('tog-txt').textContent=on?'Uko mtandaoni':'Nje ya mtandao';
+  document.getElementById('tog-txt').style.color=on?'var(--green)':'#aaa';
+  document.getElementById('tog-sub').textContent=on?'Unasubiri safari...':'Gonga uwasha';
+}
+
+// ═══ STATS ═══
+function calcStats(){
+  const trips=DRV?.trips||[];
+  const now=new Date();const tod=now.toDateString();
+  const wa=new Date(+now-7*864e5);const ma=new Date(+now-30*864e5);
+  let te=0,we=0,me=0,tot=0;
+  trips.forEach(t=>{const d=new Date(t.date||0);tot+=t.fare||0;if(d>=ma)me+=t.fare||0;if(d>=wa)we+=t.fare||0;if(d.toDateString()===tod)te+=t.fare||0;});
+  return{te,we,me,tot,avg:trips.length?Math.round(tot/trips.length):0};
+}
+
+// ═══ HOME ═══
+function renderAll(){
+  // Show/hide demo banner
+  const db = document.getElementById('demo-banner');
+  if(db) db.style.display = DRV?.isDemo ? 'flex' : 'none';
+  renderHome();renderBks();renderEarnings();renderRank();renderProfile();
+}
+function renderHome(){
+  if(!DRV)return;
+  const s=calcStats();
+  const rk=getRank(DRV.points||0);
+  document.getElementById('st-today').textContent=fm(s.te);
+  document.getElementById('st-week').textContent=fm(s.we);
+  document.getElementById('st-trips').textContent=(DRV.trips||[]).length;
+  document.getElementById('st-rank').textContent=rk.icon+' '+rk.name;
+  document.getElementById('st-pts').textContent=DRV.points||0;
+  // Rank badge
+  const rb=document.getElementById('rank-badge');
+  rb.textContent=rk.icon+' '+rk.name.toUpperCase();
+  rb.className='badge rank-'+rk.cls;
+  // Commission
+  const thresh=THRESH[DRV.vehicle]||5000;
+  const comm=Math.round(s.me*COMM_RATE/100);
+  document.getElementById('cm-gross').textContent=fm(s.me);
+  document.getElementById('cm-comm').textContent=fm(comm);
+  document.getElementById('cm-thresh').textContent=fm(thresh)+'/mwezi';
+  document.getElementById('cm-net').textContent=fm(s.me-comm);
+  // Block banner
+  const blk=document.getElementById('blk-banner');
+  blk.classList.toggle('show',!!DRV.blocked);
+  if(DRV.blocked) document.getElementById('blk-msg').textContent='Kizingiti cha malipo: TZS '+thresh.toLocaleString()+'/mwezi kimefikiwa. Wasiliana na Admin kulipa.';
+  updToggle();
+}
+
+// ═══ BOOKINGS ═══
+function renderBks(){
+  if(!DRV)return;
+  const trips=(DRV.trips||[]).filter(t=>bkFilter==='all'||t.type===bkFilter).slice().reverse();
+  const el=document.getElementById('bk-list');
+  if(!trips.length){el.innerHTML='<div style="text-align:center;padding:20px;color:#444;font-size:12px">Hakuna safari bado.</div>';return;}
+  el.innerHTML=trips.map((t,i)=>{
+    const comm=Math.round((t.fare||0)*COMM_RATE/100);
+    return`<div class="tc" style="animation:fadeUp .3s ${i*.04}s both">
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+        <span style="font-size:10px;font-weight:700;color:var(--gold)">${t.type==='ride'?'🚗 RIDE':t.type==='delivery'?'📦 DELIVERY':'🛒 ERRAND'}</span>
+        <span style="font-size:9px;background:rgba(39,174,96,.1);color:var(--green);padding:2px 7px;border-radius:9px;font-weight:700">IMEKAMILIKA</span>
+      </div>
+      <div class="tr">
+        <div class="tp"><div class="td" style="background:var(--green)"></div>${t.from}</div>
+        <div class="tln"></div>
+        <div class="tp"><div class="td" style="background:var(--gold)"></div>${t.to}</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end">
+        <div><div style="font-size:14px;font-weight:700;color:var(--gold)">${fm(t.fare)}</div><div style="font-size:10px;color:var(--red)">-${fm(comm)} comm.</div></div>
+        <div style="text-align:right"><div style="font-size:11px;color:var(--green);font-weight:700">=${fm(t.fare-comm)}</div><div style="font-size:10px;color:var(--mt)">${fd(t.date)}</div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function fBk(f,el){bkFilter=f;document.querySelectorAll('#bk-chips .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');renderBks();}
+function addBk(){
+  if(!DRV)return;
+  if(DRV.blocked){alert('🔒 Akaunti imezuiwa! Lipa commission kwanza.');return;}
+  const from=document.getElementById('nb-from').value.trim();
+  const to=document.getElementById('nb-to').value.trim();
+  const fare=parseInt(document.getElementById('nb-fare').value)||0;
+  const type=document.getElementById('nb-type').value;
+  if(!from||!to||!fare){alert('Jaza sehemu zote!');return;}
+  const pts=type==='ride'?5:type==='delivery'?4:3;
+  if(!DRV.trips)DRV.trips=[];
+  DRV.trips.push({id:'T'+Date.now(),type,from,to,fare,date:new Date().toISOString(),pts});
+  DRV.points=(DRV.points||0)+pts;
+  saveDriver();
+  document.getElementById('nb-from').value='';
+  document.getElementById('nb-to').value='';
+  document.getElementById('nb-fare').value='';
+  renderBks();renderHome();renderEarnings();renderRank();
+  toast('✅ Safari! +'+pts+' alama');
+}
+
+// ═══ EARNINGS ═══
+function renderEarnings(){
+  if(!DRV)return;
+  const s=calcStats();
+  const thresh=THRESH[DRV.vehicle]||5000;
+  const comm=Math.round(s.me*COMM_RATE/100);
+  document.getElementById('e-today').textContent=fm(s.te);
+  document.getElementById('e-week').textContent=fm(s.we);
+  document.getElementById('e-month').textContent=fm(s.me);
+  document.getElementById('e-total').textContent=fm(s.tot);
+  document.getElementById('e-avg').textContent=fm(s.avg);
+  document.getElementById('ec-gross').textContent=fm(s.me);
+  document.getElementById('ec-comm').textContent=fm(comm);
+  document.getElementById('ec-thresh').textContent=fm(thresh)+'/mwezi';
+  document.getElementById('ec-net').textContent=fm(s.me-comm);
+  const bt={ride:0,delivery:0,errand:0};
+  (DRV.trips||[]).forEach(t=>{if(bt[t.type]!==undefined)bt[t.type]+=t.fare||0;});
+  const tot=s.tot||1;
+  document.getElementById('e-bytype').innerHTML=[
+    {l:'🚗 Ride',k:'ride',c:'var(--gold)'},
+    {l:'📦 Delivery',k:'delivery',c:'var(--blue)'},
+    {l:'🛒 Errand',k:'errand',c:'var(--green)'}
+  ].map(x=>{const p=Math.round(bt[x.k]/tot*100);return`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:11px">${x.l}</span><span style="font-size:11px;color:${x.c}">${fm(bt[x.k])} (${p}%)</span></div><div style="height:4px;background:#1a1a1a;border-radius:2px;overflow:hidden"><div style="height:100%;width:${p}%;background:${x.c};border-radius:2px"></div></div></div>`;}).join('');
+}
+
+// ═══ RANK ═══
+function renderRank(){
+  if(!DRV)return;
+  const pts=DRV.points||0;
+  const rk=getRank(pts);
+  const card=document.getElementById('rank-card');
+  card.className='lyc '+rk.cls;
+  document.getElementById('rk-lbl').textContent=rk.icon+' DARAJA LAKO';
+  document.getElementById('rk-lbl').style.color=rk.color;
+  document.getElementById('rk-name').textContent=rk.name;
+  document.getElementById('rk-name').style.color=rk.color;
+  document.getElementById('rk-pts').textContent=pts;
+  document.getElementById('rk-pts').style.color=rk.color;
+  if(rk.np){
+    document.getElementById('rk-npts').textContent=rk.np;
+    const pct=Math.min(Math.round((pts-rk.min)/(rk.np-rk.min)*100),100);
+    document.getElementById('rk-fill').style.width=pct+'%';
+    document.getElementById('rk-fill').style.background=rk.bar;
+    document.getElementById('rk-next').textContent='→ '+rk.nn+' ('+rk.np+' alama)';
+  }else{
+    document.getElementById('rk-fill').style.width='100%';
+    document.getElementById('rk-fill').style.background=rk.bar;
+    document.getElementById('rk-next').textContent='🏆 Daraja la juu kabisa!';
+  }
+  const pn=document.getElementById('priority-notice');
+  const pm=document.getElementById('priority-msg');
+  if(rk.name==='Captain'||rk.name==='Legend'){
+    pn.style.display='flex';
+    pm.innerHTML=rk.name==='Legend'
+      ?'<strong style="color:#ff9966">👑 Legend!</strong> Unapata kipaumbele KIKUBWA cha safari na commission pungufu ya 2%!'
+      :'<strong style="color:var(--gold)">🌟 Captain!</strong> Unapata kipaumbele cha juu cha safari na commission pungufu ya 1%!';
+  }else{pn.style.display='none';}
+}
+
+// ═══ PROFILE ═══
+function renderProfile(){
+  if(!DRV)return;
+  document.getElementById('p-name').textContent=DRV.name||'—';
+  document.getElementById('p-id').textContent='ID: '+DRV.id;
+  document.getElementById('p-parking-disp').textContent='📍 Paki: '+(DRV.parking||'—');
+  document.getElementById('p-name-i').value=DRV.name||'';
+  document.getElementById('p-phone').value=DRV.phone||'';
+  document.getElementById('p-parking').value=DRV.parking||'';
+  document.getElementById('p-veh').value=DRV.vehicle||'Pikipiki';
+  const rk=getRank(DRV.points||0);
+  const pb=document.getElementById('p-rank-badge');
+  pb.textContent=rk.icon+' '+rk.name.toUpperCase();
+  pb.className='badge rank-'+rk.cls;
+}
+function saveProfile(){
+  if(!DRV)return;
+  DRV.name=document.getElementById('p-name-i').value.trim()||DRV.name;
+  DRV.phone=document.getElementById('p-phone').value.trim();
+  DRV.parking=document.getElementById('p-parking').value.trim();
+  DRV.vehicle=document.getElementById('p-veh').value;
+  saveDriver();renderProfile();renderHome();
+  toast('✅ Taarifa zimehifadhiwa!');
+}
+function changePin(){
+  const p=document.getElementById('p-pin').value;
+  if(p.length<4){alert('PIN iwe 4+ nambari');return;}
+  DRV.pin=p;saveDriver();
+  document.getElementById('p-pin').value='';
+  toast('🔑 PIN imebadilishwa!');
+}
+function deleteAccount(){
+  const reason=document.getElementById('del-reason').value;
+  if(!reason){alert('Chagua sababu ya kufuta akaunti');return;}
+  if(!confirm('⚠️ Una uhakika?\n\nAkaunti yako itafutwa kabisa!\n\nEndelea?'))return;
+  const notes=document.getElementById('del-notes').value.trim();
+  DRV.status='deleted';DRV.deletedAt=new Date().toISOString();DRV.deleteReason=reason;
+  saveDriver();
+  const msg='⚠️ *Dereva Amefuta Akaunti*\n\n👤 '+DRV.name+'\n🪪 '+DRV.id+'\n📱 '+(DRV.phone||'—')+'\n\nSababu: '+reason+(notes?'\nMaelezo: '+notes:'');
+  window.open('https://wa.me/255659863960?text='+encodeURIComponent(msg),'_blank');
+  DRV=null;showSc('login');toast('Akaunti imefutwa. Kwa heri!');
+}
+function logout(){if(confirm('Unataka kutoka?')){DRV=null;showSc('login');document.getElementById('li-id').value='';document.getElementById('li-pin').value='';}}
+
+// ═══ SAVE ═══
+function saveDriver(){if(DRV&&!DRV.isDemo)LS.set('driver_'+DRV.id,DRV);}
+
+// ═══ AI CHAT ═══
+function chip(t){document.getElementById('chat-inp').value=t;sendChat();}
+async function sendChat(){
+  if(chatBusy)return;
+  const inp=document.getElementById('chat-inp');
+  const text=inp.value.trim();if(!text)return;
+  inp.value='';chatBusy=true;
+  addMsg(text,'usr');chatHist.push({role:'user',content:text});
+  const tid='t'+Date.now();addTyping(tid);
+  try{
+    const s=calcStats();const rk=getRank(DRV?.points||0);
+    const thresh=THRESH[DRV?.vehicle]||5000;
+    const comm=Math.round(s.me*COMM_RATE/100);
+    const sys=`Wewe ni msaidizi wa Mikimba Rides kwa madereva wa Dodoma. Jibu Kiswahili rahisi, sentensi 2-3 tu. Bei: pikipiki TZS 3000(km1-3), bajaj TZS 4000, taxi TZS 6000. Commission: 10%. Kizingiti: Pikipiki 5k, Bajaj 10k, Taxi 15k, Guta 20k, Kirikuu 25k. Madaraja: Scout(0-99)→Ranger(100-299)→Captain(300-599)→Legend(600+). Captain/Legend wanapata kipaumbele.
+Dereva: ${DRV?.name} | ${rk.icon}${rk.name} | Alama:${DRV?.points||0} | Chombo:${DRV?.vehicle} | Safari:${(DRV?.trips||[]).length} | Leo:${fm(s.te)} | Commission:${fm(comm)} | Kizingiti:${fm(thresh)} | Imezuiwa:${DRV?.blocked?'Ndiyo':'Hapana'}`;
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:600,system:sys,messages:chatHist})});
+    const data=await r.json();
+    const reply=data.content?.[0]?.text||'Samahani, jaribu tena.';
+    chatHist.push({role:'assistant',content:reply});
+    document.getElementById(tid)?.remove();addMsg(reply,'ai');
+  }catch(e){document.getElementById(tid)?.remove();addMsg('❌ Tatizo la mtandao.','ai');}
+  chatBusy=false;
+}
+function addMsg(t,r){const b=document.getElementById('chat-msgs');const d=document.createElement('div');d.className='msg '+r;d.textContent=t;b.appendChild(d);b.scrollTop=b.scrollHeight;}
+function addTyping(id){const b=document.getElementById('chat-msgs');const d=document.createElement('div');d.className='msg ai';d.id=id;d.innerHTML='<div class="typing"><span></span><span></span><span></span></div>';b.appendChild(d);b.scrollTop=b.scrollHeight;}
+
+// ═══ UTILS ═══
+function fm(n){return n?'TZS '+n.toLocaleString():'TZS 0';}
+function fd(iso){if(!iso)return'—';const d=new Date(iso);return d.toLocaleDateString('sw-TZ',{day:'2-digit',month:'short'})+' '+d.toLocaleTimeString('sw-TZ',{hour:'2-digit',minute:'2-digit'});}
+function toast(m){const t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1a1a1a;border:1px solid #333;color:#F5F2EC;padding:9px 18px;border-radius:22px;font-size:12px;font-family:Outfit,sans-serif;font-weight:600;z-index:999;animation:fadeUp .3s ease;white-space:nowrap';document.body.appendChild(t);setTimeout(()=>t.remove(),2500);}
+</script>
+</body>
+</html>
